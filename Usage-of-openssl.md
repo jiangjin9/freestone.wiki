@@ -13,6 +13,8 @@ OpenSSL is a software library for applications that secure communications over c
 5. 非对称加密的用途2是数字签名。简单的说，如果用户想要对一份电子文档签名，那么数字签名的产生有两个步骤，第一步是对文档进行hash，从而得到文档的哈希值，第二部是对哈希值进行签名，也就是hash-then-sign。https://en.wikipedia.org/wiki/Digital_signature#Method
 6. hash的方法也很多，包括MD5,SHA1,SHA256,SHA512等等。
 7. 椭圆曲线加密算法。不同参数会得到不同的曲线，一些标准化组织指定了特定的参数，从而得到一些”标准曲线“，例如NIST，SECG里面介绍的标准曲线。这里不赘述了，openssl里面的标准曲线有很多，也涵盖了大部分常用的标准。 https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-4.pdf
+8. Base64 编码，由于二进制数据不方便传输和阅读，很多时候，二进制数据都被base64编码过，特别是openssl使用时，需要了解下base64编码。
+9. 16进制，一个byte有两个16进制位。
 
 RSA相关的文档比较多，这里主要介绍如何使用openssl中椭圆曲线的部分（命令行方式）。如果想在代码中使用加密，可以用相应的lib，比如java中可以用Java SE Security, Bouncy Castle Crypto APIs。
 
@@ -77,3 +79,21 @@ https://wiki.openssl.org/index.php/Command_Line_Elliptic_Curve_Operations
    * 查看签名 `openssl asn1parse -inform DER -in sign.txt.sha512`
    * 验证签名 `openssl dgst -sha512 -verify public521.pem -signature sign.txt.sha512 text2sign.txt`
    * 查看文件哈希值 `shasum -a 512 text2sign.txt`
+
+
+到这里，如果你阅读过椭圆曲线加密算法，并且想将钥匙文件、签名文件与算法对照，那么你可以读下面的内容；如果不想对照算法，就可以不读下面的内容。
+
+首先，base64编码。如果你直接查看 p256.perm，你看到的内容是经过base64编码过的。而使用命令`openssl ec -in p256.pem  -text -noout`就能看到其二进制内容。
+
+其次，我们注意到，ecdsa（椭圆曲线加密）中，私钥和公钥长度不同，公钥分为两个部分，coordinate x 和 coordinate y。而命令`openssl ec -in p256.pem  -text -noout`中，看到的公钥只有一串数字，我们需要对其进行拆解，数字串前两位04意味着数字串是uncompressed，后面的数字有64bytes，前面32个bytes是coordinate x，后面32个bytes是coordinate y。
+
+4. Ed25519 (openssl 1.0.2不支持，需要安装openssl 1.1.0)
+  * 生成key `openssl genpkey -algorithm X25519 -out ed25519.pem`
+  * 查看key `openssl pkey -in ed25519.pem -text -noout`
+  * 查看公钥 `openssl pkey -in ed25519.pem -pubout`
+
+5. Ed448 (openssl 1.0.2不支持，需要安装openssl 1.1.0)
+  * 生成key `openssl genpkey -algorithm ED448 -out ed448.pem`
+  * 查看key `openssl ssl pkey -in ed448.pem -text -noout`
+  * 查看公钥 `openssl pkey -in ed448.pem -pubout`
+
