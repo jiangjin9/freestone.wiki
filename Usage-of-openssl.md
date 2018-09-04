@@ -85,7 +85,8 @@ https://wiki.openssl.org/index.php/Command_Line_Elliptic_Curve_Operations
 
 首先，base64编码。如果你直接查看 p256.perm，你看到的内容是经过base64编码过的。而使用命令`openssl ec -in p256.pem  -text -noout`就能看到其二进制内容。
 
-其次，我们注意到，ecdsa（椭圆曲线加密）中，私钥和公钥长度不同，公钥分为两个部分，coordinate x 和 coordinate y。而命令`openssl ec -in p256.pem  -text -noout`中，看到的公钥只有一串数字，我们需要对其进行拆解，数字串前两位04意味着数字串是uncompressed，后面的数字有64bytes，前面32个bytes是coordinate x，后面32个bytes是coordinate y。
+其次，我们注意到，ecdsa（椭圆曲线加密）中，私钥和公钥长度不同，公钥分为两个部分，coordinate x 和 coordinate y。而命令`openssl ec -in p256.pem  -text -noout`中，看到的公钥只有一串数字，我们需要对其进行拆解，数字串前两位04意味着数字串是uncompressed，后面的数字有64个bytes，前面32个bytes是coordinate x，后面32个bytes是coordinate y。
+
 
 4. Ed25519 (openssl 1.0.2不支持，需要安装openssl 1.1.0)
   * 生成key `openssl genpkey -algorithm X25519 -out ed25519.pem`
