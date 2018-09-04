@@ -1,5 +1,3 @@
-OpenSSL is a software library for applications that secure communications over computer networks against eavesdropping or need to identify the party at the other end. It is widely used in Internet web servers, serving a majority of all web sites. OpenSSL contains an open-source implementation of the SSL and TLS protocols. [Please refer to https://en.wikipedia.org/wiki/OpenSSL]
-
 这里主要介绍一些openssl的基本用法，比如生成公私钥，对文件签名等。
 
 在介绍openssl之前，需要知道一些基本知识：
